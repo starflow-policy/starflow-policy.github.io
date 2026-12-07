@@ -1,0 +1,1 @@
+function e(e,t=.998){return e/1e3*t/(1-t)}function t(e,t,n=.55){return e*t*n/(t+n*Math.abs(e))}export{t as n,e as t};

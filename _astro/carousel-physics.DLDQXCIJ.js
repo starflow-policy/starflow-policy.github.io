@@ -1,1 +1,0 @@
-function e(e,t,n,r,i=24){let a=e-n,o=t+i*a,s=Math.exp(-i*r);return{value:n+(a+o*r)*s,velocity:(t-i*o*r)*s}}function t(e,t=.998){return e/1e3*t/(1-t)}function n(e,t,n=.55){return e*t*n/(t+n*Math.abs(e))}export{n,e as r,t};
