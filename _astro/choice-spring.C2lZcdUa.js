@@ -1,1 +1,0 @@
-function e(e,t,n,r,i=24){let a=e-n,o=t+i*a,s=Math.exp(-i*r);return{value:n+(a+o*r)*s,velocity:(t-i*o*r)*s}}export{e as t};
