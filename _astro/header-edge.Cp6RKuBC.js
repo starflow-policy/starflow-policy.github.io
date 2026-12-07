@@ -1,0 +1,1 @@
+var e=document.documentElement,t=()=>e.classList.toggle(`is-scrolled`,window.scrollY>0);window.addEventListener(`scroll`,t,{passive:!0}),t();

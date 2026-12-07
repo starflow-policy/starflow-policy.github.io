@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#ffffff"><title>Bimanual - RoboTwin 2.0 — STARFlow Policy</title><meta name="description" content="Training data, evaluation conditions, and complete task-level comparisons on RoboTwin 2.0."><meta name="robots" content="noindex, follow"><link rel="icon" type="image/png" href="/static/images/starflow-icon.png?v=color-circuit"><script type="module" src="/_astro/SupplementaryLayout.astro_astro_type_script_index_0_lang.CvDRB8XN.js"></script><link rel="stylesheet" href="/_astro/RelatedProjects.g1OusHsO.css"><style>.supplement-page{--article-width:45rem}.supplement-reading{width:min(calc(100% - 2 * var(--gutter)), var(--article-width));margin-inline:auto}.supplement-page .nav-shell{max-width:70rem}.supplement-back{padding-block:.75rem;font-size:.875rem;text-decoration:none}.supplement-back:active{opacity:.6}@media (hover:hover){.supplement-back:hover{text-decoration:underline}}.supplement-hero{isolation:isolate;color:#fff;background:#141418;align-items:center;min-height:clamp(20rem,28.125vw,32rem);padding-block:4rem;display:flex;position:relative;overflow:hidden}.supplement-hero-media,.supplement-hero-media:after{position:absolute;inset:0}.supplement-hero-media{z-index:-1;pointer-events:none}.supplement-hero-media:after{content:"";background:linear-gradient(90deg,#000000a8,#0009 55%,#0000008f)}.supplement-hero-darker .supplement-hero-media:after{background:linear-gradient(90deg,#000c,#000000bf 55%,#000000b8)}.supplement-hero-media picture,.supplement-hero-media img,.supplement-hero-media video{width:100%;height:100%;position:absolute;inset:0}.supplement-hero-media img,.supplement-hero-media video{object-fit:cover}.supplement-hero-media video{opacity:0}.hero-video-ready .supplement-hero-media video{opacity:1}.supplement-hero-title{padding-block:1rem}.supplement-hero h1{text-shadow:0 2px 16px #00000040}@media (width<=38rem){.supplement-hero{min-height:20rem;padding-block:3.5rem}}.supplement-hero h1{letter-spacing:-.02em;font-size:clamp(2.25rem,4.2vw,3.25rem);font-weight:650;line-height:1.08}.supplement-prose{overflow-wrap:break-word;padding-top:clamp(2.5rem,5vw,4.5rem);font-size:1.0625rem;line-height:1.75}.supplement-prose>p{margin-block:0 1.35rem}.supplement-prose h2{letter-spacing:-.015em;margin:3rem 0 1.25rem;font-size:clamp(1.5rem,2.4vw,1.875rem);line-height:1.2}.supplement-prose h3{margin:2rem 0 1rem;font-size:1.25rem;line-height:1.3}.supplement-prose a{color:var(--action)}.supplement-table{overscroll-behavior-x:contain;scrollbar-width:thin;max-width:100%;margin:2rem 0 .75rem;overflow-x:auto}.supplement-prose table{font-size:.875rem;line-height:1.5}.supplement-prose>table{max-width:100%;margin:1.75rem 0;display:block;overflow-x:auto}.supplement-prose caption{width:min(var(--article-width), calc(100vw - 2 * var(--gutter)));color:var(--ink);text-align:left;margin-bottom:1rem;font-size:.9375rem;line-height:1.6}.supplement-prose th,.supplement-prose td{vertical-align:top;padding:.875rem 1rem}.supplement-prose thead th{border-top:1px solid var(--rule);min-width:6rem;font-weight:600}.supplement-prose th:first-child{min-width:12rem}.supplement-prose tbody th{font-weight:500}.supplement-prose td{white-space:nowrap}.supplement-prose .starflow-row{background:var(--result-highlight)}.supplement-prose .starflow-row th{padding-left:.75rem;font-weight:600}.supplement-prose>.table-note{color:var(--secondary);margin-bottom:2rem;font-size:.75rem;font-weight:500;line-height:1.5}.supplement-page main{padding-bottom:clamp(3.5rem,7vw,5.5rem)}.supplement-directory{--wide:var(--article-width)}@media (width<=38rem){.supplement-page .nav-shell{gap:1rem}.supplement-page .wordmark{font-size:1.0625rem}.supplement-back{text-align:right;font-size:.8125rem}.supplement-prose{font-size:1rem}}@media print{.supplement-hero{color:#000;background:0 0;min-height:0;padding-block:2rem}.supplement-hero-media{display:none}.supplement-hero h1{text-shadow:none}.supplement-reading{width:100%}.supplement-page .site-header{display:none}.supplement-table,.supplement-prose>table{overflow:visible}.supplement-prose table{font-size:.55rem}.supplement-prose th,.supplement-prose td{white-space:normal;padding:.3rem;min-width:0!important}}
+</style></head><body class="supplement-page"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><nav class="nav-shell" aria-label="Project navigation"><a class="wordmark" href="/">STARFlow Policy</a><a class="supplement-back" href="/#bimanual">Back to experiment</a></nav></header><main id="main"><article aria-labelledby="article-title"><header class="supplement-hero supplement-hero-darker" data-supplement-hero><div class="supplement-hero-media" aria-hidden="true"><picture><source media="(max-width: 38rem)" srcset="/static/supplementary/media/heroes/robotwin-mobile.jpg?v=hd3"><img src="/static/supplementary/media/heroes/robotwin-wide.jpg?v=hd3" alt="" width="3840" height="1200" fetchpriority="high"></picture><video muted loop playsinline preload="none" tabindex="-1" data-wide-src="/static/supplementary/media/heroes/robotwin-wide.mp4?v=hd3" data-mobile-src="/static/supplementary/media/heroes/robotwin-mobile.mp4?v=hd3"></video></div><div class="supplement-reading supplement-hero-title"><h1 id="article-title">Bimanual - RoboTwin 2.0</h1></div></header><script type="module" src="/_astro/SupplementaryHero.astro_astro_type_script_index_0_lang.BAOtfjfu.js"></script><div class="supplement-reading supplement-prose"><p>We train each RoboTwin 2.0 policy jointly on 50 tasks with an ALOHA-AgileX dual-arm robot. The evaluations cover clean scenes and scenes with randomized clutter, textures, lighting, and table height.</p>
+<h2 id="policy-and-demonstrations">Policy and demonstrations</h2>
+<p>The Qwen3-VL-4B backbone serves as the deep flow block. Together with the shallow flow blocks, it generates 16 steps of 14-dimensional commands: six joints and one gripper per arm.</p>
+<p>The clean setting uses 50 demonstrations per task. The augmented setting adds 500 randomized demonstrations per task.</p>
+<h2 id="evaluation-protocol">Evaluation protocol</h2>
+<p>We run ten episodes per task on each test split, giving 500 episodes per split and policy. Easy uses clean scenes. Hard randomizes clutter, textures, lighting, and table height. Evaluation uses the benchmark’s task-specific step limits and binary success checks.</p>
+<p>Baseline comparisons follow each method’s published training protocol, including single-task fine-tuning for π₀. The published StarVLA-OFT clean Easy mean covers the 48 tasks with reported scores.</p>
+<h2 id="starflow-task-level-results">STARFlow task-level results</h2>
+<p>The two clean-data policies share the same architecture, demonstrations, and training schedule. One generates actions only; the other also generates language plans. The augmented policy generates actions only.</p>
+<div class="supplement-table" tabindex="0" role="region" aria-label="Table S6: STARFlow Policy on the 50 RoboTwin 2.0 tasks">
+<table>
+<caption id="table-s6"><strong>Table S6.</strong> STARFlow Policy on the 50 RoboTwin 2.0 tasks</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Subtasks</th><th scope="col">Clean action Easy</th><th scope="col">Clean action Hard</th><th scope="col">Clean plan Easy</th><th scope="col">Clean plan Hard</th><th scope="col">Augmented Easy</th><th scope="col">Augmented Hard</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adjust Bottle</th><td>2</td><td>10</td><td>0</td><td>10</td><td>0</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Beat Block Hammer</th><td>2</td><td>9</td><td>0</td><td>8</td><td>0</td><td>9</td><td>8</td></tr>
+<tr><th scope="row">Blocks Ranking RGB</th><td>7</td><td>9</td><td>0</td><td>9</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Blocks Ranking Size</th><td>7</td><td>5</td><td>0</td><td>1</td><td>1</td><td>8</td><td>8</td></tr>
+<tr><th scope="row">Click Alarmclock</th><td>2</td><td>1</td><td>2</td><td>9</td><td>3</td><td>6</td><td>0</td></tr>
+<tr><th scope="row">Click Bell</th><td>2</td><td>1</td><td>3</td><td>10</td><td>8</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Dump Bin Bigbin</th><td>2.9</td><td>9</td><td>3</td><td>10</td><td>0</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Grab Roller</th><td>2</td><td>10</td><td>7</td><td>9</td><td>8</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Handover Block</th><td>5</td><td>5</td><td>0</td><td>6</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Handover Mic</th><td>4</td><td>10</td><td>1</td><td>10</td><td>2</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Hanging Mug</th><td>5</td><td>3</td><td>0</td><td>4</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><th scope="row">Lift Pot</th><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Move Can Pot</th><td>3</td><td>8</td><td>0</td><td>8</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Move Pillbottle Pad</th><td>3</td><td>8</td><td>0</td><td>9</td><td>0</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Move Playingcard Away</th><td>3</td><td>7</td><td>0</td><td>8</td><td>0</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Move Stapler Pad</th><td>3</td><td>2</td><td>0</td><td>2</td><td>0</td><td>8</td><td>7</td></tr>
+<tr><th scope="row">Open Laptop</th><td>2</td><td>8</td><td>0</td><td>10</td><td>1</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Open Microwave</th><td>2</td><td>1</td><td>1</td><td>8</td><td>0</td><td>9</td><td>9</td></tr>
+<tr><th scope="row">Pick Diverse Bottles</th><td>2</td><td>5</td><td>1</td><td>4</td><td>1</td><td>6</td><td>8</td></tr>
+<tr><th scope="row">Pick Dual Bottles</th><td>2</td><td>8</td><td>2</td><td>6</td><td>1</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Place A2B Left</th><td>3</td><td>4</td><td>1</td><td>8</td><td>1</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Place A2B Right</th><td>3</td><td>3</td><td>1</td><td>6</td><td>1</td><td>8</td><td>8</td></tr>
+<tr><th scope="row">Place Bread Basket</th><td>4.1</td><td>7</td><td>1</td><td>7</td><td>0</td><td>9</td><td>9</td></tr>
+<tr><th scope="row">Place Bread Skillet</th><td>3</td><td>9</td><td>0</td><td>9</td><td>0</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Place Burger Fries</th><td>4</td><td>9</td><td>1</td><td>10</td><td>1</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Place Can Basket</th><td>4</td><td>7</td><td>0</td><td>10</td><td>0</td><td>7</td><td>8</td></tr>
+<tr><th scope="row">Place Cans Plasticbox</th><td>4</td><td>4</td><td>1</td><td>10</td><td>2</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Place Container Plate</th><td>3</td><td>10</td><td>1</td><td>10</td><td>1</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Place Dual Shoes</th><td>4</td><td>3</td><td>0</td><td>3</td><td>0</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Place Empty Cup</th><td>3</td><td>10</td><td>0</td><td>9</td><td>0</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Place Fan</th><td>3</td><td>6</td><td>0</td><td>4</td><td>0</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Place Mouse Pad</th><td>3</td><td>3</td><td>0</td><td>0</td><td>0</td><td>9</td><td>9</td></tr>
+<tr><th scope="row">Place Object Basket</th><td>4</td><td>8</td><td>0</td><td>9</td><td>0</td><td>10</td><td>8</td></tr>
+<tr><th scope="row">Place Object Scale</th><td>3</td><td>7</td><td>0</td><td>6</td><td>0</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Place Object Stand</th><td>3</td><td>9</td><td>1</td><td>9</td><td>4</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Place Phone Stand</th><td>3</td><td>7</td><td>0</td><td>9</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Place Shoe</th><td>3</td><td>4</td><td>0</td><td>5</td><td>0</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Press Stapler</th><td>2</td><td>9</td><td>5</td><td>8</td><td>6</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Put Bottles Dustbin</th><td>10.5</td><td>8</td><td>0</td><td>7</td><td>0</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Put Object Cabinet</th><td>4</td><td>7</td><td>0</td><td>4</td><td>1</td><td>8</td><td>7</td></tr>
+<tr><th scope="row">Rotate QRcode</th><td>3</td><td>6</td><td>1</td><td>7</td><td>1</td><td>10</td><td>7</td></tr>
+<tr><th scope="row">Scan Object</th><td>2</td><td>8</td><td>1</td><td>7</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Shake Bottle Horizontally</th><td>2</td><td>10</td><td>5</td><td>10</td><td>7</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Shake Bottle</th><td>2</td><td>10</td><td>5</td><td>10</td><td>1</td><td>10</td><td>9</td></tr>
+<tr><th scope="row">Stack Blocks Three</th><td>7</td><td>8</td><td>0</td><td>8</td><td>0</td><td>10</td><td>8</td></tr>
+<tr><th scope="row">Stack Blocks Two</th><td>5</td><td>10</td><td>0</td><td>10</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Stack Bowls Three</th><td>7</td><td>8</td><td>0</td><td>8</td><td>0</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">Stack Bowls Two</th><td>5</td><td>10</td><td>0</td><td>9</td><td>1</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">Stamp Seal</th><td>3</td><td>6</td><td>0</td><td>3</td><td>0</td><td>9</td><td>10</td></tr>
+<tr><th scope="row">Turn Switch</th><td>2</td><td>7</td><td>0</td><td>4</td><td>2</td><td>9</td><td>8</td></tr>
+<tr><th scope="row">Overall (%)</th><td>—</td><td>67.2</td><td>8.8</td><td>72.0</td><td>10.8</td><td>91.8</td><td>88.6</td></tr>
+</tbody></table>
+</div>
+<p class="table-note">Each task entry counts successes out of ten episodes. The final row gives success percentages across 500 episodes per condition. Subtasks is the mean number of annotated subtasks per clean demonstration. Augmented uses clean + randomized demonstrations and actions only.</p>
+<h2 id="baselines-with-clean-demonstrations">Baselines with clean demonstrations</h2>
+<div class="supplement-table" tabindex="0" role="region" aria-label="Table S7: RoboTwin 2.0 baselines trained on clean demonstrations">
+<table>
+<caption id="table-s7"><strong>Table S7.</strong> RoboTwin 2.0 baselines trained on clean demonstrations</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">VLAct-OFT Clean</th><th scope="col">RDT Easy</th><th scope="col">RDT Hard</th><th scope="col">π₀ Easy</th><th scope="col">π₀ Hard</th><th scope="col">ACT Easy</th><th scope="col">ACT Hard</th><th scope="col">DP Easy</th><th scope="col">DP Hard</th><th scope="col">DP3 Easy</th><th scope="col">DP3 Hard</th><th scope="col">StarVLA-OFT Easy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adjust Bottle</th><td>100</td><td>81</td><td>75</td><td>90</td><td>56</td><td>97</td><td>23</td><td>97</td><td>0</td><td>99</td><td>3</td><td>96</td></tr>
+<tr><th scope="row">Beat Block Hammer</th><td>89</td><td>77</td><td>37</td><td>43</td><td>21</td><td>56</td><td>3</td><td>42</td><td>0</td><td>72</td><td>8</td><td>58</td></tr>
+<tr><th scope="row">Blocks Ranking RGB</th><td>92</td><td>3</td><td>0</td><td>19</td><td>5</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3</td><td>0</td><td>45</td></tr>
+<tr><th scope="row">Blocks Ranking Size</th><td>69</td><td>0</td><td>0</td><td>7</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>2</td><td>0</td><td>27</td></tr>
+<tr><th scope="row">Click Alarmclock</th><td>98</td><td>61</td><td>12</td><td>63</td><td>11</td><td>32</td><td>4</td><td>61</td><td>5</td><td>77</td><td>14</td><td>91</td></tr>
+<tr><th scope="row">Click Bell</th><td>99</td><td>80</td><td>9</td><td>44</td><td>3</td><td>58</td><td>3</td><td>54</td><td>0</td><td>90</td><td>0</td><td>94</td></tr>
+<tr><th scope="row">Dump Bin Bigbin</th><td>98</td><td>64</td><td>32</td><td>83</td><td>24</td><td>68</td><td>1</td><td>49</td><td>0</td><td>85</td><td>53</td><td>68</td></tr>
+<tr><th scope="row">Grab Roller</th><td>99</td><td>74</td><td>43</td><td>96</td><td>80</td><td>94</td><td>25</td><td>98</td><td>0</td><td>98</td><td>2</td><td>93</td></tr>
+<tr><th scope="row">Handover Block</th><td>67</td><td>45</td><td>14</td><td>45</td><td>8</td><td>42</td><td>0</td><td>10</td><td>0</td><td>70</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Handover Mic</th><td>100</td><td>90</td><td>31</td><td>98</td><td>13</td><td>85</td><td>0</td><td>53</td><td>0</td><td>100</td><td>3</td><td>39</td></tr>
+<tr><th scope="row">Hanging Mug</th><td>34</td><td>23</td><td>16</td><td>11</td><td>3</td><td>7</td><td>0</td><td>8</td><td>0</td><td>17</td><td>1</td><td>15</td></tr>
+<tr><th scope="row">Lift Pot</th><td>87</td><td>72</td><td>9</td><td>84</td><td>36</td><td>88</td><td>0</td><td>39</td><td>0</td><td>97</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Move Can Pot</th><td>71</td><td>25</td><td>12</td><td>58</td><td>21</td><td>22</td><td>4</td><td>39</td><td>0</td><td>70</td><td>6</td><td>50</td></tr>
+<tr><th scope="row">Move Pillbottle Pad</th><td>88</td><td>8</td><td>0</td><td>21</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>41</td><td>0</td><td>54</td></tr>
+<tr><th scope="row">Move Playingcard Away</th><td>95</td><td>43</td><td>11</td><td>53</td><td>22</td><td>36</td><td>0</td><td>47</td><td>0</td><td>68</td><td>3</td><td>69</td></tr>
+<tr><th scope="row">Move Stapler Pad</th><td>38</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td><td>12</td><td>0</td><td>12</td></tr>
+<tr><th scope="row">Open Laptop</th><td>72</td><td>59</td><td>32</td><td>85</td><td>46</td><td>56</td><td>0</td><td>49</td><td>0</td><td>82</td><td>7</td><td>31</td></tr>
+<tr><th scope="row">Open Microwave</th><td>81</td><td>37</td><td>20</td><td>80</td><td>50</td><td>86</td><td>0</td><td>5</td><td>0</td><td>61</td><td>22</td><td>—</td></tr>
+<tr><th scope="row">Pick Diverse Bottles</th><td>50</td><td>2</td><td>0</td><td>27</td><td>6</td><td>7</td><td>0</td><td>6</td><td>0</td><td>52</td><td>1</td><td>30</td></tr>
+<tr><th scope="row">Pick Dual Bottles</th><td>76</td><td>42</td><td>13</td><td>57</td><td>12</td><td>31</td><td>0</td><td>24</td><td>0</td><td>60</td><td>1</td><td>43</td></tr>
+<tr><th scope="row">Place A2B Left</th><td>87</td><td>3</td><td>1</td><td>31</td><td>1</td><td>1</td><td>0</td><td>2</td><td>0</td><td>46</td><td>2</td><td>20</td></tr>
+<tr><th scope="row">Place A2B Right</th><td>77</td><td>1</td><td>1</td><td>27</td><td>6</td><td>0</td><td>0</td><td>13</td><td>0</td><td>49</td><td>0</td><td>22</td></tr>
+<tr><th scope="row">Place Bread Basket</th><td>86</td><td>10</td><td>2</td><td>17</td><td>4</td><td>6</td><td>0</td><td>14</td><td>0</td><td>26</td><td>1</td><td>52</td></tr>
+<tr><th scope="row">Place Bread Skillet</th><td>84</td><td>5</td><td>1</td><td>23</td><td>1</td><td>7</td><td>0</td><td>11</td><td>0</td><td>19</td><td>0</td><td>56</td></tr>
+<tr><th scope="row">Place Burger Fries</th><td>98</td><td>50</td><td>27</td><td>80</td><td>4</td><td>49</td><td>0</td><td>72</td><td>0</td><td>72</td><td>18</td><td>96</td></tr>
+<tr><th scope="row">Place Can Basket</th><td>68</td><td>19</td><td>6</td><td>41</td><td>5</td><td>1</td><td>0</td><td>18</td><td>0</td><td>67</td><td>2</td><td>63</td></tr>
+<tr><th scope="row">Place Cans Plasticbox</th><td>100</td><td>6</td><td>5</td><td>34</td><td>2</td><td>16</td><td>0</td><td>40</td><td>0</td><td>48</td><td>3</td><td>81</td></tr>
+<tr><th scope="row">Place Container Plate</th><td>100</td><td>78</td><td>17</td><td>88</td><td>45</td><td>72</td><td>1</td><td>41</td><td>0</td><td>86</td><td>1</td><td>99</td></tr>
+<tr><th scope="row">Place Dual Shoes</th><td>82</td><td>4</td><td>4</td><td>15</td><td>0</td><td>9</td><td>0</td><td>8</td><td>0</td><td>13</td><td>0</td><td>28</td></tr>
+<tr><th scope="row">Place Empty Cup</th><td>96</td><td>56</td><td>7</td><td>37</td><td>11</td><td>61</td><td>0</td><td>37</td><td>0</td><td>65</td><td>1</td><td>72</td></tr>
+<tr><th scope="row">Place Fan</th><td>77</td><td>12</td><td>2</td><td>20</td><td>10</td><td>1</td><td>0</td><td>3</td><td>0</td><td>36</td><td>1</td><td>28</td></tr>
+<tr><th scope="row">Place Mouse Pad</th><td>45</td><td>1</td><td>0</td><td>7</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>1</td><td>9</td></tr>
+<tr><th scope="row">Place Object Basket</th><td>78</td><td>33</td><td>17</td><td>16</td><td>2</td><td>15</td><td>0</td><td>15</td><td>0</td><td>65</td><td>0</td><td>40</td></tr>
+<tr><th scope="row">Place Object Scale</th><td>85</td><td>1</td><td>0</td><td>10</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>15</td><td>0</td><td>19</td></tr>
+<tr><th scope="row">Place Object Stand</th><td>93</td><td>15</td><td>5</td><td>36</td><td>11</td><td>1</td><td>0</td><td>22</td><td>0</td><td>60</td><td>0</td><td>48</td></tr>
+<tr><th scope="row">Place Phone Stand</th><td>68</td><td>15</td><td>6</td><td>35</td><td>7</td><td>2</td><td>0</td><td>13</td><td>0</td><td>44</td><td>2</td><td>24</td></tr>
+<tr><th scope="row">Place Shoe</th><td>90</td><td>35</td><td>7</td><td>28</td><td>6</td><td>5</td><td>0</td><td>23</td><td>0</td><td>58</td><td>2</td><td>63</td></tr>
+<tr><th scope="row">Press Stapler</th><td>86</td><td>41</td><td>24</td><td>62</td><td>29</td><td>31</td><td>6</td><td>6</td><td>0</td><td>69</td><td>3</td><td>60</td></tr>
+<tr><th scope="row">Put Bottles Dustbin</th><td>70</td><td>21</td><td>4</td><td>54</td><td>13</td><td>27</td><td>1</td><td>22</td><td>0</td><td>60</td><td>21</td><td>—</td></tr>
+<tr><th scope="row">Put Object Cabinet</th><td>48</td><td>33</td><td>18</td><td>68</td><td>18</td><td>15</td><td>0</td><td>42</td><td>0</td><td>72</td><td>1</td><td>35</td></tr>
+<tr><th scope="row">Rotate QRcode</th><td>79</td><td>50</td><td>5</td><td>68</td><td>15</td><td>1</td><td>0</td><td>13</td><td>0</td><td>74</td><td>1</td><td>50</td></tr>
+<tr><th scope="row">Scan Object</th><td>83</td><td>4</td><td>1</td><td>18</td><td>1</td><td>2</td><td>0</td><td>9</td><td>0</td><td>31</td><td>1</td><td>13</td></tr>
+<tr><th scope="row">Shake Bottle Horizontally</th><td>100</td><td>84</td><td>51</td><td>99</td><td>51</td><td>63</td><td>4</td><td>59</td><td>18</td><td>100</td><td>25</td><td>98</td></tr>
+<tr><th scope="row">Shake Bottle</th><td>100</td><td>74</td><td>45</td><td>97</td><td>60</td><td>74</td><td>10</td><td>65</td><td>8</td><td>98</td><td>19</td><td>98</td></tr>
+<tr><th scope="row">Stack Blocks Three</th><td>82</td><td>2</td><td>0</td><td>17</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>41</td></tr>
+<tr><th scope="row">Stack Blocks Two</th><td>93</td><td>21</td><td>2</td><td>42</td><td>1</td><td>25</td><td>0</td><td>7</td><td>0</td><td>24</td><td>0</td><td>83</td></tr>
+<tr><th scope="row">Stack Bowls Three</th><td>87</td><td>51</td><td>17</td><td>66</td><td>24</td><td>48</td><td>0</td><td>63</td><td>0</td><td>57</td><td>5</td><td>62</td></tr>
+<tr><th scope="row">Stack Bowls Two</th><td>99</td><td>76</td><td>30</td><td>91</td><td>41</td><td>82</td><td>0</td><td>61</td><td>0</td><td>83</td><td>6</td><td>90</td></tr>
+<tr><th scope="row">Stamp Seal</th><td>45</td><td>1</td><td>0</td><td>3</td><td>4</td><td>2</td><td>0</td><td>2</td><td>0</td><td>18</td><td>0</td><td>27</td></tr>
+<tr><th scope="row">Turn Switch</th><td>36</td><td>35</td><td>15</td><td>27</td><td>23</td><td>5</td><td>2</td><td>36</td><td>1</td><td>46</td><td>8</td><td>26</td></tr>
+</tbody></table>
+</div>
+<p class="table-note">Published task success rates (%) from the starVLA benchmark release. DP denotes Diffusion Policy. Column labels follow the release; a dash is an unreported score.</p>
+<h2 id="baselines-with-clean-and-randomized-demonstrations">Baselines with clean and randomized demonstrations</h2>
+<div class="supplement-table" tabindex="0" role="region" aria-label="Table S8: RoboTwin 2.0 baselines trained on clean + randomized demonstrations">
+<table>
+<caption id="table-s8"><strong>Table S8.</strong> RoboTwin 2.0 baselines trained on clean + randomized demonstrations</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">VLAct-OFT Clean</th><th scope="col">VLAct-OFT Random</th><th scope="col">VLAct-GR00T Clean</th><th scope="col">VLAct-GR00T Random</th><th scope="col">VLAct-PI Clean</th><th scope="col">VLAct-PI Random</th><th scope="col">StarVLA-OFT Easy</th><th scope="col">StarVLA-OFT Hard</th><th scope="col">π₀ Easy</th><th scope="col">π₀ Hard</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adjust Bottle</th><td>100</td><td>99</td><td>100</td><td>96</td><td>100</td><td>100</td><td>100</td><td>99</td><td>99</td><td>95</td></tr>
+<tr><th scope="row">Beat Block Hammer</th><td>91</td><td>82</td><td>93</td><td>94</td><td>93</td><td>93</td><td>93</td><td>92</td><td>79</td><td>84</td></tr>
+<tr><th scope="row">Blocks Ranking RGB</th><td>100</td><td>99</td><td>92</td><td>84</td><td>100</td><td>100</td><td>99</td><td>98</td><td>80</td><td>63</td></tr>
+<tr><th scope="row">Blocks Ranking Size</th><td>94</td><td>91</td><td>85</td><td>82</td><td>94</td><td>87</td><td>79</td><td>80</td><td>14</td><td>5</td></tr>
+<tr><th scope="row">Click Alarmclock</th><td>91</td><td>96</td><td>100</td><td>100</td><td>90</td><td>88</td><td>58</td><td>51</td><td>77</td><td>68</td></tr>
+<tr><th scope="row">Click Bell</th><td>100</td><td>99</td><td>100</td><td>100</td><td>100</td><td>99</td><td>23</td><td>27</td><td>71</td><td>48</td></tr>
+<tr><th scope="row">Dump Bin Bigbin</th><td>98</td><td>99</td><td>85</td><td>93</td><td>98</td><td>96</td><td>91</td><td>94</td><td>88</td><td>83</td></tr>
+<tr><th scope="row">Grab Roller</th><td>95</td><td>100</td><td>98</td><td>99</td><td>97</td><td>98</td><td>100</td><td>100</td><td>98</td><td>94</td></tr>
+<tr><th scope="row">Handover Block</th><td>95</td><td>89</td><td>92</td><td>89</td><td>97</td><td>89</td><td>97</td><td>93</td><td>47</td><td>31</td></tr>
+<tr><th scope="row">Handover Mic</th><td>99</td><td>99</td><td>94</td><td>96</td><td>99</td><td>98</td><td>98</td><td>96</td><td>97</td><td>97</td></tr>
+<tr><th scope="row">Hanging Mug</th><td>42</td><td>44</td><td>44</td><td>49</td><td>33</td><td>41</td><td>34</td><td>29</td><td>14</td><td>11</td></tr>
+<tr><th scope="row">Lift Pot</th><td>100</td><td>99</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>80</td><td>72</td></tr>
+<tr><th scope="row">Move Can Pot</th><td>89</td><td>94</td><td>88</td><td>85</td><td>84</td><td>91</td><td>91</td><td>90</td><td>68</td><td>48</td></tr>
+<tr><th scope="row">Move Pillbottle Pad</th><td>98</td><td>100</td><td>98</td><td>98</td><td>99</td><td>100</td><td>98</td><td>100</td><td>67</td><td>46</td></tr>
+<tr><th scope="row">Move Playingcard Away</th><td>99</td><td>99</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>98</td><td>74</td><td>65</td></tr>
+<tr><th scope="row">Move Stapler Pad</th><td>86</td><td>88</td><td>82</td><td>87</td><td>81</td><td>81</td><td>74</td><td>90</td><td>41</td><td>24</td></tr>
+<tr><th scope="row">Open Laptop</th><td>100</td><td>100</td><td>98</td><td>99</td><td>98</td><td>99</td><td>98</td><td>100</td><td>71</td><td>81</td></tr>
+<tr><th scope="row">Open Microwave</th><td>100</td><td>95</td><td>59</td><td>66</td><td>99</td><td>99</td><td>28</td><td>39</td><td>4</td><td>32</td></tr>
+<tr><th scope="row">Pick Diverse Bottles</th><td>81</td><td>84</td><td>88</td><td>91</td><td>83</td><td>91</td><td>87</td><td>86</td><td>69</td><td>31</td></tr>
+<tr><th scope="row">Pick Dual Bottles</th><td>95</td><td>95</td><td>100</td><td>100</td><td>98</td><td>92</td><td>91</td><td>93</td><td>59</td><td>37</td></tr>
+<tr><th scope="row">Place A2B Left</th><td>93</td><td>96</td><td>93</td><td>95</td><td>96</td><td>97</td><td>90</td><td>95</td><td>43</td><td>47</td></tr>
+<tr><th scope="row">Place A2B Right</th><td>95</td><td>97</td><td>93</td><td>93</td><td>100</td><td>98</td><td>88</td><td>95</td><td>39</td><td>34</td></tr>
+<tr><th scope="row">Place Bread Basket</th><td>94</td><td>93</td><td>90</td><td>92</td><td>96</td><td>96</td><td>91</td><td>78</td><td>62</td><td>46</td></tr>
+<tr><th scope="row">Place Bread Skillet</th><td>95</td><td>89</td><td>91</td><td>87</td><td>92</td><td>91</td><td>89</td><td>80</td><td>66</td><td>49</td></tr>
+<tr><th scope="row">Place Burger Fries</th><td>98</td><td>100</td><td>97</td><td>97</td><td>99</td><td>100</td><td>100</td><td>100</td><td>81</td><td>76</td></tr>
+<tr><th scope="row">Place Can Basket</th><td>83</td><td>81</td><td>80</td><td>72</td><td>81</td><td>81</td><td>75</td><td>75</td><td>55</td><td>46</td></tr>
+<tr><th scope="row">Place Cans Plasticbox</th><td>100</td><td>99</td><td>100</td><td>97</td><td>99</td><td>99</td><td>100</td><td>99</td><td>63</td><td>45</td></tr>
+<tr><th scope="row">Place Container Plate</th><td>98</td><td>100</td><td>98</td><td>100</td><td>99</td><td>100</td><td>99</td><td>99</td><td>97</td><td>92</td></tr>
+<tr><th scope="row">Place Dual Shoes</th><td>99</td><td>96</td><td>97</td><td>98</td><td>96</td><td>94</td><td>91</td><td>89</td><td>59</td><td>51</td></tr>
+<tr><th scope="row">Place Empty Cup</th><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>91</td><td>85</td></tr>
+<tr><th scope="row">Place Fan</th><td>98</td><td>99</td><td>94</td><td>96</td><td>100</td><td>97</td><td>94</td><td>95</td><td>66</td><td>71</td></tr>
+<tr><th scope="row">Place Mouse Pad</th><td>85</td><td>94</td><td>88</td><td>86</td><td>92</td><td>94</td><td>87</td><td>94</td><td>20</td><td>20</td></tr>
+<tr><th scope="row">Place Object Basket</th><td>88</td><td>81</td><td>86</td><td>86</td><td>87</td><td>89</td><td>93</td><td>94</td><td>67</td><td>70</td></tr>
+<tr><th scope="row">Place Object Scale</th><td>99</td><td>94</td><td>94</td><td>92</td><td>98</td><td>99</td><td>93</td><td>93</td><td>57</td><td>52</td></tr>
+<tr><th scope="row">Place Object Stand</th><td>98</td><td>100</td><td>93</td><td>91</td><td>96</td><td>95</td><td>99</td><td>98</td><td>82</td><td>68</td></tr>
+<tr><th scope="row">Place Phone Stand</th><td>90</td><td>98</td><td>94</td><td>97</td><td>91</td><td>97</td><td>86</td><td>95</td><td>49</td><td>53</td></tr>
+<tr><th scope="row">Place Shoe</th><td>100</td><td>100</td><td>99</td><td>100</td><td>99</td><td>100</td><td>96</td><td>100</td><td>76</td><td>76</td></tr>
+<tr><th scope="row">Press Stapler</th><td>96</td><td>98</td><td>98</td><td>96</td><td>98</td><td>97</td><td>99</td><td>96</td><td>44</td><td>37</td></tr>
+<tr><th scope="row">Put Bottles Dustbin</th><td>94</td><td>98</td><td>92</td><td>96</td><td>95</td><td>96</td><td>90</td><td>85</td><td>65</td><td>56</td></tr>
+<tr><th scope="row">Put Object Cabinet</th><td>89</td><td>87</td><td>91</td><td>92</td><td>91</td><td>93</td><td>89</td><td>91</td><td>73</td><td>60</td></tr>
+<tr><th scope="row">Rotate QRcode</th><td>83</td><td>85</td><td>90</td><td>92</td><td>89</td><td>96</td><td>88</td><td>90</td><td>74</td><td>70</td></tr>
+<tr><th scope="row">Scan Object</th><td>95</td><td>96</td><td>96</td><td>98</td><td>96</td><td>97</td><td>94</td><td>91</td><td>55</td><td>42</td></tr>
+<tr><th scope="row">Shake Bottle Horizontally</th><td>100</td><td>99</td><td>99</td><td>100</td><td>100</td><td>99</td><td>100</td><td>100</td><td>98</td><td>92</td></tr>
+<tr><th scope="row">Shake Bottle</th><td>100</td><td>99</td><td>100</td><td>99</td><td>100</td><td>100</td><td>100</td><td>100</td><td>94</td><td>91</td></tr>
+<tr><th scope="row">Stack Blocks Three</th><td>94</td><td>86</td><td>73</td><td>80</td><td>94</td><td>94</td><td>94</td><td>86</td><td>72</td><td>52</td></tr>
+<tr><th scope="row">Stack Blocks Two</th><td>99</td><td>99</td><td>98</td><td>96</td><td>99</td><td>100</td><td>100</td><td>100</td><td>93</td><td>79</td></tr>
+<tr><th scope="row">Stack Bowls Three</th><td>85</td><td>88</td><td>82</td><td>79</td><td>92</td><td>92</td><td>95</td><td>91</td><td>77</td><td>75</td></tr>
+<tr><th scope="row">Stack Bowls Two</th><td>96</td><td>99</td><td>94</td><td>90</td><td>99</td><td>100</td><td>99</td><td>100</td><td>94</td><td>95</td></tr>
+<tr><th scope="row">Stamp Seal</th><td>83</td><td>95</td><td>75</td><td>84</td><td>85</td><td>93</td><td>86</td><td>90</td><td>46</td><td>33</td></tr>
+<tr><th scope="row">Turn Switch</th><td>74</td><td>78</td><td>81</td><td>81</td><td>67</td><td>83</td><td>65</td><td>62</td><td>41</td><td>42</td></tr>
+</tbody></table>
+</div>
+<p class="table-note">Published success rates (%) under each reported test condition. The data-scaling benchmark uses 50 clean and 500 randomized demonstrations per task. Column labels follow the release.</p>
+<div class="supplement-table" tabindex="0" role="region" aria-label="Table S9: Additional RoboTwin 2.0 data-scaling baselines">
+<table>
+<caption id="table-s9"><strong>Table S9.</strong> Additional RoboTwin 2.0 data-scaling baselines</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">π₀.₅ Easy</th><th scope="col">π₀.₅ Hard</th><th scope="col">X-VLA Easy</th><th scope="col">X-VLA Hard</th><th scope="col">Motus Easy</th><th scope="col">Motus Hard</th><th scope="col">LingBot no depth Easy</th><th scope="col">LingBot no depth Hard</th><th scope="col">LingBot depth Easy</th><th scope="col">LingBot depth Hard</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adjust Bottle</th><td>100</td><td>99</td><td>100</td><td>99</td><td>89</td><td>93</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Beat Block Hammer</th><td>96</td><td>93</td><td>92</td><td>88</td><td>95</td><td>88</td><td>87</td><td>91</td><td>92</td><td>89</td></tr>
+<tr><th scope="row">Blocks Ranking RGB</th><td>92</td><td>85</td><td>83</td><td>83</td><td>99</td><td>97</td><td>92</td><td>91</td><td>92</td><td>91</td></tr>
+<tr><th scope="row">Blocks Ranking Size</th><td>49</td><td>26</td><td>67</td><td>74</td><td>75</td><td>63</td><td>66</td><td>73</td><td>76</td><td>70</td></tr>
+<tr><th scope="row">Click Alarmclock</th><td>98</td><td>89</td><td>99</td><td>99</td><td>100</td><td>100</td><td>93</td><td>26</td><td>97</td><td>43</td></tr>
+<tr><th scope="row">Click Bell</th><td>99</td><td>66</td><td>100</td><td>100</td><td>100</td><td>100</td><td>32</td><td>19</td><td>43</td><td>36</td></tr>
+<tr><th scope="row">Dump Bin Bigbin</th><td>92</td><td>97</td><td>79</td><td>77</td><td>95</td><td>91</td><td>97</td><td>92</td><td>97</td><td>97</td></tr>
+<tr><th scope="row">Grab Roller</th><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>99</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Handover Block</th><td>66</td><td>57</td><td>73</td><td>37</td><td>86</td><td>73</td><td>80</td><td>83</td><td>83</td><td>95</td></tr>
+<tr><th scope="row">Handover Mic</th><td>98</td><td>97</td><td>0</td><td>0</td><td>78</td><td>63</td><td>94</td><td>98</td><td>94</td><td>99</td></tr>
+<tr><th scope="row">Hanging Mug</th><td>18</td><td>17</td><td>23</td><td>27</td><td>38</td><td>38</td><td>32</td><td>27</td><td>34</td><td>53</td></tr>
+<tr><th scope="row">Lift Pot</th><td>96</td><td>85</td><td>99</td><td>100</td><td>96</td><td>99</td><td>100</td><td>99</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Move Can Pot</th><td>51</td><td>55</td><td>89</td><td>86</td><td>34</td><td>74</td><td>79</td><td>84</td><td>89</td><td>87</td></tr>
+<tr><th scope="row">Move Pillbottle Pad</th><td>84</td><td>61</td><td>73</td><td>71</td><td>93</td><td>96</td><td>93</td><td>94</td><td>92</td><td>90</td></tr>
+<tr><th scope="row">Move Playingcard Away</th><td>96</td><td>84</td><td>93</td><td>98</td><td>100</td><td>96</td><td>96</td><td>99</td><td>98</td><td>100</td></tr>
+<tr><th scope="row">Move Stapler Pad</th><td>56</td><td>42</td><td>78</td><td>73</td><td>83</td><td>85</td><td>74</td><td>49</td><td>74</td><td>48</td></tr>
+<tr><th scope="row">Open Laptop</th><td>90</td><td>96</td><td>93</td><td>100</td><td>95</td><td>91</td><td>96</td><td>96</td><td>98</td><td>96</td></tr>
+<tr><th scope="row">Open Microwave</th><td>34</td><td>77</td><td>79</td><td>71</td><td>95</td><td>91</td><td>91</td><td>75</td><td>91</td><td>92</td></tr>
+<tr><th scope="row">Pick Diverse Bottles</th><td>81</td><td>71</td><td>58</td><td>36</td><td>90</td><td>91</td><td>79</td><td>86</td><td>88</td><td>85</td></tr>
+<tr><th scope="row">Pick Dual Bottles</th><td>93</td><td>63</td><td>47</td><td>36</td><td>96</td><td>90</td><td>82</td><td>95</td><td>99</td><td>90</td></tr>
+<tr><th scope="row">Place A2B Left</th><td>87</td><td>82</td><td>48</td><td>49</td><td>82</td><td>79</td><td>86</td><td>83</td><td>89</td><td>85</td></tr>
+<tr><th scope="row">Place A2B Right</th><td>87</td><td>84</td><td>36</td><td>36</td><td>90</td><td>87</td><td>74</td><td>77</td><td>80</td><td>80</td></tr>
+<tr><th scope="row">Place Bread Basket</th><td>77</td><td>64</td><td>81</td><td>71</td><td>91</td><td>94</td><td>92</td><td>93</td><td>95</td><td>93</td></tr>
+<tr><th scope="row">Place Bread Skillet</th><td>85</td><td>66</td><td>77</td><td>67</td><td>86</td><td>83</td><td>90</td><td>89</td><td>90</td><td>92</td></tr>
+<tr><th scope="row">Place Burger Fries</th><td>94</td><td>87</td><td>94</td><td>94</td><td>98</td><td>98</td><td>95</td><td>96</td><td>98</td><td>94</td></tr>
+<tr><th scope="row">Place Can Basket</th><td>62</td><td>62</td><td>49</td><td>52</td><td>81</td><td>76</td><td>68</td><td>78</td><td>75</td><td>72</td></tr>
+<tr><th scope="row">Place Cans Plasticbox</th><td>94</td><td>84</td><td>97</td><td>98</td><td>98</td><td>94</td><td>97</td><td>100</td><td>100</td><td>98</td></tr>
+<tr><th scope="row">Place Container Plate</th><td>99</td><td>95</td><td>97</td><td>95</td><td>98</td><td>99</td><td>99</td><td>99</td><td>99</td><td>100</td></tr>
+<tr><th scope="row">Place Dual Shoes</th><td>75</td><td>75</td><td>79</td><td>88</td><td>93</td><td>87</td><td>80</td><td>83</td><td>87</td><td>86</td></tr>
+<tr><th scope="row">Place Empty Cup</th><td>100</td><td>99</td><td>100</td><td>98</td><td>99</td><td>98</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+<tr><th scope="row">Place Fan</th><td>87</td><td>85</td><td>80</td><td>75</td><td>91</td><td>87</td><td>91</td><td>79</td><td>92</td><td>87</td></tr>
+<tr><th scope="row">Place Mouse Pad</th><td>60</td><td>39</td><td>70</td><td>70</td><td>66</td><td>68</td><td>82</td><td>78</td><td>86</td><td>79</td></tr>
+<tr><th scope="row">Place Object Basket</th><td>80</td><td>76</td><td>44</td><td>39</td><td>81</td><td>87</td><td>90</td><td>91</td><td>90</td><td>88</td></tr>
+<tr><th scope="row">Place Object Scale</th><td>86</td><td>80</td><td>52</td><td>74</td><td>88</td><td>85</td><td>84</td><td>90</td><td>90</td><td>88</td></tr>
+<tr><th scope="row">Place Object Stand</th><td>91</td><td>85</td><td>86</td><td>88</td><td>98</td><td>97</td><td>97</td><td>93</td><td>93</td><td>88</td></tr>
+<tr><th scope="row">Place Phone Stand</th><td>81</td><td>81</td><td>88</td><td>87</td><td>87</td><td>86</td><td>92</td><td>93</td><td>90</td><td>87</td></tr>
+<tr><th scope="row">Place Shoe</th><td>92</td><td>93</td><td>96</td><td>95</td><td>99</td><td>97</td><td>99</td><td>94</td><td>99</td><td>99</td></tr>
+<tr><th scope="row">Press Stapler</th><td>87</td><td>83</td><td>92</td><td>98</td><td>93</td><td>98</td><td>90</td><td>88</td><td>86</td><td>93</td></tr>
+<tr><th scope="row">Put Bottles Dustbin</th><td>84</td><td>79</td><td>74</td><td>77</td><td>81</td><td>79</td><td>88</td><td>92</td><td>92</td><td>93</td></tr>
+<tr><th scope="row">Put Object Cabinet</th><td>80</td><td>79</td><td>46</td><td>48</td><td>88</td><td>71</td><td>92</td><td>86</td><td>85</td><td>88</td></tr>
+<tr><th scope="row">Rotate QRcode</th><td>89</td><td>87</td><td>34</td><td>33</td><td>89</td><td>73</td><td>93</td><td>84</td><td>86</td><td>82</td></tr>
+<tr><th scope="row">Scan Object</th><td>72</td><td>65</td><td>14</td><td>36</td><td>67</td><td>66</td><td>91</td><td>97</td><td>92</td><td>96</td></tr>
+<tr><th scope="row">Shake Bottle Horizontally</th><td>99</td><td>99</td><td>100</td><td>100</td><td>100</td><td>98</td><td>100</td><td>100</td><td>99</td><td>98</td></tr>
+<tr><th scope="row">Shake Bottle</th><td>99</td><td>97</td><td>99</td><td>100</td><td>100</td><td>97</td><td>99</td><td>100</td><td>100</td><td>99</td></tr>
+<tr><th scope="row">Stack Blocks Three</th><td>91</td><td>76</td><td>6</td><td>10</td><td>91</td><td>95</td><td>92</td><td>99</td><td>96</td><td>95</td></tr>
+<tr><th scope="row">Stack Blocks Two</th><td>97</td><td>100</td><td>92</td><td>87</td><td>100</td><td>98</td><td>100</td><td>100</td><td>100</td><td>99</td></tr>
+<tr><th scope="row">Stack Bowls Three</th><td>77</td><td>71</td><td>76</td><td>86</td><td>79</td><td>87</td><td>72</td><td>83</td><td>71</td><td>77</td></tr>
+<tr><th scope="row">Stack Bowls Two</th><td>95</td><td>96</td><td>96</td><td>93</td><td>98</td><td>98</td><td>92</td><td>95</td><td>90</td><td>97</td></tr>
+<tr><th scope="row">Stamp Seal</th><td>79</td><td>55</td><td>76</td><td>82</td><td>93</td><td>92</td><td>76</td><td>86</td><td>74</td><td>77</td></tr>
+<tr><th scope="row">Turn Switch</th><td>62</td><td>54</td><td>40</td><td>61</td><td>84</td><td>78</td><td>61</td><td>65</td><td>67</td><td>63</td></tr>
+</tbody></table>
+</div>
+<p class="table-note">Success rates (%) under the same published benchmark protocol as Table S8. The LingBot-VLA configurations differ in whether they use depth observations.</p>
+</div></article></main><!-- The same closing band as the homepage, with this page in its trail and the way back. --><div class="supplement-directory"><nav class="related" id="related" aria-labelledby="related-title" data-astro-cid-i3ipi722><div class="shell" data-astro-cid-i3ipi722><div class="related-trail" data-astro-cid-i3ipi722><a class="related-home" href="/" data-astro-cid-i3ipi722>STARFlow Policy</a><div class="related-step" data-astro-cid-i3ipi722><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-i3ipi722><path d="m9 5 7 7-7 7" data-astro-cid-i3ipi722></path></svg><a class="related-page" href="#main" aria-current="page" data-astro-cid-i3ipi722>Bimanual - RoboTwin 2.0</a></div><div class="related-step" data-astro-cid-i3ipi722><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-i3ipi722><path d="m9 5 7 7-7 7" data-astro-cid-i3ipi722></path></svg><h2 id="related-title" data-astro-cid-i3ipi722>Related projects</h2></div></div><div class="related-columns" data-astro-cid-i3ipi722><div data-astro-cid-i3ipi722><h3 data-astro-cid-i3ipi722>Overview</h3><ul data-astro-cid-i3ipi722><li data-astro-cid-i3ipi722><a href="https://starflow-v.github.io/index.html" target="_blank" rel="noopener" data-astro-cid-i3ipi722>Scalable normalizing flows</a></li></ul></div><div data-astro-cid-i3ipi722><h3 data-astro-cid-i3ipi722>Image generation</h3><ul data-astro-cid-i3ipi722><li data-astro-cid-i3ipi722><a href="https://starflow-v.github.io/projects/tarflow/index.html" target="_blank" rel="noopener" data-astro-cid-i3ipi722>TARFlow</a></li><li data-astro-cid-i3ipi722><a href="https://machinelearning.apple.com/research/starflow" target="_blank" rel="noopener" data-astro-cid-i3ipi722>STARFlow</a></li></ul></div><div data-astro-cid-i3ipi722><h3 data-astro-cid-i3ipi722>Video generation</h3><ul data-astro-cid-i3ipi722><li data-astro-cid-i3ipi722><a href="https://starflow-v.github.io/starflow-v/index.html#overview" target="_blank" rel="noopener" data-astro-cid-i3ipi722>STARFlow-V</a></li></ul></div><div data-astro-cid-i3ipi722><h3 data-astro-cid-i3ipi722>Multimodal generation</h3><ul data-astro-cid-i3ipi722><li data-astro-cid-i3ipi722><a href="https://starflow-v.github.io/projects/starflow2/index.html" target="_blank" rel="noopener" data-astro-cid-i3ipi722>STARFlow2</a></li></ul></div></div><p class="related-more" data-astro-cid-i3ipi722><a href="/#bimanual" data-astro-cid-i3ipi722>Back to experiment</a></p></div></nav><footer class="site-footer shell"><p>© 2026 STARFlow Policy. University of Pennsylvania, Australian National University.</p></footer></div></body></html>
